@@ -196,6 +196,8 @@ impl MarkdownView {
             } else {
                 self.obj().append(&block.root);
             }
+        } else if let Some(stored_block) = self.blocks.borrow_mut().get_mut(&i) {
+            stored_block.set_marker(render_block.marker.as_ref());
         }
 
         Some(block)
